@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskTracker Lite</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📋 TaskTracker Lite</h1>
+
+        <!-- Панель выбора пользователя -->
+        <div class="user-panel">
+            <label>👤 Текущий пользователь:</label>
+            <select id="userSelect"></select>
+            <span id="userRoleBadge" class="role-badge">роль</span>
+            <button id="addTaskBtn" class="success">➕ Новая задача</button>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="filters">
+            <button id="filterAll" class="secondary">Все</button>
+            <button id="filterActive" class="secondary">Активные</button>
+            <button id="filterDone" class="secondary">Выполненные</button>
+        </div>
+
+        <!-- Список задач -->
+        <div id="taskList"></div>
+
+        <!-- Модальное окно для создания/редактирования задачи -->
+        <div id="taskModal" class="form-overlay" style="display: none;">
+            <div class="form-modal">
+                <h3 id="modalTitle">Новая задача</h3>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label>Название *</label>
+                        <input type="text" id="taskTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Описание</label>
+                        <textarea id="taskDesc" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Срок выполнения</label>
+                        <input type="date" id="taskDue">
+                    </div>
+                    <div class="form-group">
+                        <label>Исполнитель</label>
+                        <select id="taskAssignee"></select>
+                    </div>
+                    <div class="form-group" id="statusGroup" style="display: none;">
+                        <label>Статус</label>
+                        <select id="taskStatus">
+                            <option value="0">Не выполнена</option>
+                            <option value="1">Выполнена</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="taskId">
+                    <div class="form-actions">
+                        <button type="button" id="cancelModalBtn" class="secondary">Отмена</button>
+                        <button type="submit" id="saveTaskBtn" class="success">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
